@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Common Ground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🍴 Common Ground</h1>
+    <nav role="tablist" aria-label="Main sections">
+      <button role="tab" id="tab-map" data-view="map">Map</button>
+      <button role="tab" id="tab-matches" data-view="matches">Matches</button>
+      <button role="tab" id="tab-profile" data-view="profile">My Profile</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- MAP: a draggable world with you at the centre -->
+    <section id="view-map" class="view" role="tabpanel" aria-labelledby="tab-map" hidden>
+      <div id="map">
+        <div id="world"></div>
+        <div id="map-empty" class="felt">
+          <p>Join the map first to see who shares your tastes.</p>
+          <button type="button" class="primary" data-view="profile">Make my profile</button>
+        </div>
+        <p class="hint" aria-hidden="true">Drag to explore. Click a friend to see what you share.</p>
+      </div>
+      <aside id="card" class="felt" role="dialog" aria-labelledby="card-name" hidden>
+        <button type="button" id="card-close" class="close" aria-label="Close">×</button>
+        <div id="card-emoji" class="big-emoji"></div>
+        <h2 id="card-name"></h2>
+        <p id="card-shared"></p>
+        <ul id="card-foods" class="chips"></ul>
+        <p id="card-starter" class="starter"></p>
+      </aside>
+    </section>
+
+    <!-- MATCHES: the same information as plain text -->
+    <section id="view-matches" class="view page" role="tabpanel" aria-labelledby="tab-matches" hidden>
+      <div class="felt wrap">
+        <h2>What you share with others</h2>
+        <ul id="match-list"></ul>
+      </div>
+    </section>
+
+    <!-- MY PROFILE: create, update, delete -->
+    <section id="view-profile" class="view page" role="tabpanel" aria-labelledby="tab-profile" hidden>
+      <div class="felt wrap">
+        <h2>Let’s find your common ground with something you love!</h2>
+        <p>Share a little about yourself so we can connect you with others who love the same foods.</p>
+        <form id="food-form" novalidate>
+          <label for="name">What should we call you?</label>
+          <input id="name" maxlength="30" placeholder="Enter your name" required>
+          <fieldset class="emojis">
+            <legend>Pick your avatar</legend>
+            <div id="emoji-picker"></div>
+          </fieldset>
+          <label for="food1">What are your 3 favourite foods?</label>
+          <input id="food1" maxlength="40" placeholder="e.g. Ramen" aria-label="Favourite food 1" required>
+          <input id="food2" maxlength="40" placeholder="e.g. Biryani" aria-label="Favourite food 2" required>
+          <input id="food3" maxlength="40" placeholder="e.g. Tacos" aria-label="Favourite food 3" required>
+          <p id="message" role="status" aria-live="polite"></p>
+          <button type="submit" id="save-btn" class="primary">Join the Map →</button>
+          <button type="button" id="delete-btn" class="plain" hidden>Delete my entry</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
